@@ -63,7 +63,6 @@ x = BatchNormalization()(x)
 x = Dropout(0.4)(x)
 out = Dense(2, activation='sigmoid')(x)  # ใช้ sigmoid สำหรับการจำแนกแบบ binary
 
-# Create model
 model = Model(inputs=base_model.input, outputs=out)
 model.summary()
 
