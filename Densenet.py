@@ -51,11 +51,9 @@ plt.show()
 
 base_model = DenseNet121(weights='imagenet', include_top=False, input_shape=(150, 150, 3))
 
-# Freeze base model layers
 for layer in base_model.layers:
     layer.trainable = False
 
-# Add custom layers
 x = GlobalAveragePooling2D()(base_model.output)  # ใช้ GlobalAveragePooling2D แทน Flatten
 x = Dense(128, activation='relu')(x)
 x = BatchNormalization()(x)
