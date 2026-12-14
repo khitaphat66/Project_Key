@@ -9,7 +9,6 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.callbacks import ReduceLROnPlateau, EarlyStopping
 from sklearn.metrics import classification_report, confusion_matrix
 
-IMAGE_SIZE = [150, 150]
 train_val_path = 'E:\\project1\\eye\\train'
 test_path = 'E:\\project1\\eye\\test'
 
@@ -52,11 +51,9 @@ plt.show()
 
 base_model = VGG16(weights='imagenet', include_top=False, input_shape=(150, 150, 3))
 
-# Freeze base model layers
 for layer in base_model.layers:
     layer.trainable = False
 
-# Add custom layers
 x = Flatten()(base_model.output)
 x = Dense(128, activation='relu')(x)
 x = BatchNormalization()(x)
