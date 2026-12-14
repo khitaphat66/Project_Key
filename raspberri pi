@@ -7,11 +7,9 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 from gpiozero import LED, Button
 
-# โหลด Haar cascades
 eye_cascade = cv2.CascadeClassifier('/home/user/haarcascades/haarcascade_eye.xml')
 face_cascade = cv2.CascadeClassifier('/home/user/haarcascades/haarcascade_frontalface_default.xml')
 
-# ปุ่มและ LED
 button = Button(18)
 exit_but = Button(26)
 red = LED(17)
@@ -19,10 +17,8 @@ green = LED(27)
 yellow = LED(23)
 blue = LED(25)
 
-# โหลดโมเดล
 loaded_model = load_model('/boot/overlays/cataract_model.h5')
 
-# แสดงไฟสถานะเริ่มต้น
 for _ in range(4):
     red.on()
     green.on()
@@ -35,7 +31,6 @@ for _ in range(4):
     blue.off()
     sleep(0.5)
 
-# ตั้งค่ากล้อง
 camera = Picamera2()
 config = camera.create_preview_configuration(
     main={"size": (640, 480), "format": "RGB888"},
@@ -44,12 +39,11 @@ config = camera.create_preview_configuration(
 camera.configure(config)
 camera.start()
 sleep(2)
-camera.set_controls({"AwbEnable": True})  # ปิดการปรับสมดุลสีอัตโนมัติ
+camera.set_controls({"AwbEnable": True})  
 
 print("กดปุ่มสีขาวเพื่อถ่าย หรือปุ่มสีเหลืองเพื่อออก")
 blue.on()
 
-# ฟังก์ชันกรองดวงตา
 def is_valid_eye(w, h):
     aspect_ratio = w / h
     return 0.3 < aspect_ratio < 3.5 and 5 < w < 200 and 5 < h < 200
@@ -59,7 +53,6 @@ while True:
     frame = np.ascontiguousarray(frame[:, :, :3])
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-    # ตรวจจับใบหน้า + ดวงตา
     faces = face_cascade.detectMultiScale(gray, 1.3, 5)
     eye_detected = False
     eye_frame = []
@@ -73,7 +66,7 @@ while True:
         for (ex, ey, ew, eh) in eyes:
             if ey + eh < h // 2 and is_valid_eye(ew, eh):
                 eye_img = roi_color[ey:ey+eh, ex:ex+ew]
-                valid_eyes.append((ex + x, ey + y, ew, eh, eye_img))  # พิกัดจริง
+                valid_eyes.append((ex + x, ey + y, ew, eh, eye_img))  
 
         if len(valid_eyes) >= 2:
             valid_eyes = sorted(valid_eyes, key=lambda e: e[0])[:2]
