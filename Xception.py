@@ -9,7 +9,6 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.callbacks import ReduceLROnPlateau, EarlyStopping
 from sklearn.metrics import classification_report, confusion_matrix
 
-IMAGE_SIZE = [150, 150]
 train_val_path = 'E:\\project1\\eye\\train'
 test_path = 'E:\\project1\\eye\\test'
 
